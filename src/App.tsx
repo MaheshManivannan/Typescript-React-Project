@@ -1,26 +1,29 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import CheckBox from "./Components/CheckBox/CheckBox";
+import MultipleChoice from "./Components/MultipleChoice/MultipleChoice";
+import RadioButton from "./Components/RadioButton/RadioButton";
+import "./App.css";
 
-function App() {
+const App: React.FC = () => {
+  const [darkMode, setDarkMode] = useState<boolean>(false);
+
+  const toggleDarkMode = (): void => {
+    setDarkMode((prev) => !prev);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={darkMode ? "app dark" : "app"}>
+      <button className="dark-toggle" onClick={toggleDarkMode}>
+        {darkMode ? "Light Mode" : "Dark Mode"}
+      </button>
+
+      <div className="questions">
+        <MultipleChoice />
+        <RadioButton />
+        <CheckBox />
+      </div>
     </div>
   );
-}
+};
 
 export default App;
